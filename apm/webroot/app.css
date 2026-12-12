@@ -1,0 +1,569 @@
+:root {
+    --nc-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --nc-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+    --nc-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --nc-content-top: calc(var(--nc-safe-top) + 64px);
+}
+
+dialog[open]::backdrop {
+    opacity: 1;
+    visibility: visible;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--on-surface);
+}
+
+.nc-app {
+    height: 100dvh;
+}
+
+.nc-appbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    display: block;
+    min-height: 0;
+    padding: 0;
+    padding-top: var(--nc-safe-top);
+    background: var(--surface);
+    color: var(--on-surface);
+}
+
+.nc-appbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+.nc-title {
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+.nc-navbar-status {
+    flex: 0 0 auto;
+    max-width: 42vw;
+    overflow: hidden;
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nc-main {
+    height: 100dvh;
+    padding: var(--nc-content-top) 16px calc(96px + var(--nc-safe-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nc-ptr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 0;
+    margin: 0 -16px;
+    overflow: hidden;
+    color: var(--on-surface-variant);
+    font-size: 12px;
+    transition: height 0.15s ease;
+}
+
+.nc-ptr-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--outline-variant);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: nc-spin 0.8s linear infinite;
+}
+
+@keyframes nc-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+.nc-status {
+    margin-bottom: 4px;
+}
+
+.nc-status-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: hsl(from var(--surface-container-low) h s calc(l * 0.85));
+    box-shadow: var(--elevate1);
+}
+
+.nc-status-label {
+    color: var(--on-surface-variant);
+    font-size: 12px;
+    line-height: 18px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.nc-status-value {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.nc-controls {
+    margin: 12px 0;
+}
+
+.nc-search-field {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    background: hsl(from var(--surface-container-low) h s calc(l * 0.9));
+}
+
+.nc-search-field input {
+    font-size: 14px;
+}
+
+.nc-search-field.has-value input {
+    padding-right: 40px;
+}
+
+.nc-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--on-surface-variant);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.nc-search-clear[hidden] {
+    display: none;
+}
+
+.nc-search-clear svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    pointer-events: none;
+}
+
+.nc-rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nc-rule-card {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface-container-low);
+    box-shadow: var(--elevate1);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, border-radius 0.2s ease;
+}
+
+.nc-rule-card:active {
+    border-radius: 16px;
+}
+
+.nc-rule-active {
+    background: hsl(from var(--surface-container-low) h s calc(l * 0.95));
+}
+
+.nc-rule-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.nc-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.nc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.nc-badge-primary {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.nc-badge-tertiary {
+    background: var(--tertiary-container);
+    color: var(--on-tertiary-container);
+}
+
+.nc-badge-secondary {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+}
+
+.nc-badge-apm {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.nc-rule-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 3px 0;
+    word-break: break-all;
+}
+
+.nc-rule-label {
+    flex: 0 0 auto;
+    width: 68px;
+    color: var(--on-surface-variant);
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.nc-path {
+    min-width: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.nc-path-apm {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.nc-rule-meta-line {
+    margin-top: 6px;
+    padding-top: 2px;
+    color: var(--on-surface-variant);
+    font-size: 12px;
+}
+
+.nc-rule-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.2s ease, opacity 0.2s ease, margin-top 0.2s ease;
+}
+
+.nc-rule-expanded .nc-rule-actions {
+    max-height: 100px;
+    margin-top: 10px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nc-rule-actions button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.nc-rule-actions-single button {
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.nc-btn-icon {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    pointer-events: none;
+}
+
+.nc-btn-load {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+}
+
+.nc-btn-unload {
+    background: var(--tertiary-container);
+    color: var(--on-tertiary-container);
+}
+
+.nc-btn-edit {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.nc-btn-delete {
+    background: var(--error-container);
+    color: var(--on-error-container);
+}
+
+.nc-loader {
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+}
+
+.nc-loader progress.circle {
+    width: 24px;
+    height: 24px;
+}
+
+.nc-empty,
+.nc-end {
+    padding: 18px 0;
+    color: var(--on-surface-variant);
+    text-align: center;
+    font-size: 13px;
+}
+
+.nc-fab {
+    position: fixed;
+    right: calc(16px + var(--nc-safe-right));
+    bottom: calc(24px + var(--nc-safe-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: var(--elevate2);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-radius 0.15s ease;
+}
+
+.nc-fab:active {
+    border-radius: 12px;
+    transform: scale(0.96);
+}
+
+.nc-fab-plus {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.nc-fab-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+dialog.nc-dialog {
+    display: flex;
+    flex-direction: column;
+    inset: var(--nc-content-top) auto auto 50%;
+    width: min(calc(100vw - 32px), 420px);
+    max-width: 420px;
+    height: auto;
+    max-height: calc((100dvh - var(--nc-content-top)) / 2);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface-container-high);
+    transform: translateX(-50%);
+}
+
+dialog.nc-dialog[open] {
+    transform: translateX(-50%);
+}
+
+.nc-sheet-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px;
+    background: inherit;
+}
+
+.nc-sheet-toolbar strong {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nc-sheet-toolbar button {
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.nc-sheet-toolbar .nc-sheet-cancel {
+    background: transparent;
+    color: var(--on-surface-variant);
+}
+
+.nc-sheet-toolbar .nc-sheet-save {
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.nc-form {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.nc-form .field {
+    margin: 0 0 14px;
+}
+
+.nc-mode-tabs {
+    gap: 2px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--secondary-container);
+}
+
+.nc-mode-tabs > a {
+    min-height: 40px;
+    border-radius: 8px;
+    color: var(--on-secondary-container);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nc-mode-tabs > a.active {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.nc-mode-tabs > a.active:before {
+    display: none;
+}
+
+.nc-form-tip {
+    padding: 0 16px calc(16px + var(--nc-safe-bottom));
+    color: var(--on-surface-variant);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.nc-form-tip p {
+    margin: 0;
+}
+
+dialog.nc-confirm {
+    width: min(90vw, 360px);
+    max-width: 360px;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--surface-container-high);
+}
+
+dialog.nc-confirm h5 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+dialog.nc-confirm p {
+    margin: 0;
+    color: var(--on-surface-variant);
+    font-size: 14px;
+    line-height: 22px;
+    white-space: pre-line;
+}
+
+.nc-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.nc-confirm-actions button {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 12px;
+}
+
+.nc-toast {
+    z-index: 300;
+    bottom: calc(84px + var(--nc-safe-bottom));
+}
+
+@media (max-width: 360px) {
+    .nc-title {
+        font-size: 15px;
+    }
+
+    .nc-navbar-status {
+        max-width: 36vw;
+    }
+}

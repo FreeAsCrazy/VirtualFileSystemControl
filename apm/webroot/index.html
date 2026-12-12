@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" id="theme-color" content="#fdf8fd">
+    <title>VirtualFileSystemControl</title>
+    <link rel="stylesheet" href="./beer/beer.min.css">
+    <link rel="stylesheet" href="/internal/insets.css">
+    <link rel="stylesheet" href="/internal/colors.css">
+    <link rel="stylesheet" href="./app.css?v=20261301">
+</head>
+<body>
+    <div class="nc-app">
+        <header class="nc-appbar">
+            <nav class="nc-appbar-inner">
+                <a class="nc-title" href="https://github.com/FreeAsCrazy/VirtualFileSystemControl" target="_blank" rel="noopener">VirtualFileSystemControl</a>
+                <a id="kpm-status" class="nc-navbar-status" href="https://github.com/FreeAsCrazy/VirtualFileSystem" target="_blank" rel="noopener">检查中</a>
+            </nav>
+        </header>
+
+        <main class="nc-main" id="main-scroll">
+            <div class="nc-ptr" id="ptr-indicator" aria-hidden="true">
+                <span class="nc-ptr-spinner"></span>
+                <span id="ptr-label">下拉刷新</span>
+            </div>
+
+            <div class="nc-status">
+                <article class="nc-status-card">
+                    <div class="nc-status-value"><span id="active-count">0</span> / <span id="rule-count">0</span></div>
+                    <div class="nc-status-label">激活数 / 规则总数</div>
+                </article>
+            </div>
+
+            <div class="nc-controls">
+                <div class="field border round nc-search-field">
+                    <input type="search" id="rule-search" placeholder="搜索">
+                    <button class="nc-search-clear" id="btn-clear-search" type="button" aria-label="清除搜索" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.7 2.89 18.3 9.17 12 2.89 5.7 4.3 4.29l6.29 6.3 6.3-6.3z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="rules-list" class="nc-rules-list"></div>
+            <div id="rules-empty" class="nc-empty" style="display:none;">暂无规则</div>
+            <div id="rules-loader" class="nc-loader" style="display:none;">
+                <progress class="circle"></progress>
+            </div>
+            <div id="rules-end" class="nc-end" style="display:none;">没有更多规则</div>
+        </main>
+
+        <button class="nc-fab" id="btn-add" type="button" aria-label="新增规则">
+            <span class="nc-fab-plus">+</span>
+        </button>
+    </div>
+
+    <dialog class="nc-dialog" id="rule-sheet">
+        <div class="nc-sheet-toolbar">
+            <button class="nc-sheet-cancel" id="btn-cancel-rule" type="button">取消</button>
+            <strong id="popup-title">新增规则</strong>
+            <button class="nc-sheet-save" id="btn-save-rule" type="button">保存</button>
+        </div>
+        <form id="rule-form" class="nc-form" autocomplete="off">
+            <div class="tabs nc-mode-tabs" id="mode-tabs" role="tablist" aria-label="模式">
+                <a href="#" class="active" data-mode="merge" role="tab" aria-selected="true">合并</a>
+                <a href="#" data-mode="hide" role="tab" aria-selected="false">隐藏</a>
+                <a href="#" data-mode="replace" role="tab" aria-selected="false">替换</a>
+            </div>
+            <select id="f-mode" hidden>
+                <option value="merge">合并 merge</option>
+                <option value="hide">隐藏 hide</option>
+                <option value="replace">替换 replace</option>
+            </select>
+            <div class="field label border round">
+                <input type="text" id="f-original" placeholder=" " autocomplete="off">
+                <label for="f-original">原路径</label>
+            </div>
+            <div class="field label border round" id="f-new-row">
+                <input type="text" id="f-new" placeholder=" " autocomplete="off">
+                <label for="f-new">新路径</label>
+            </div>
+            <div class="field label border round">
+                <input type="text" id="f-uid" placeholder=" " autocomplete="off">
+                <label for="f-uid">生效uid</label>
+            </div>
+            <div class="field label border round">
+                <input type="text" id="f-except" placeholder=" " autocomplete="off">
+                <label for="f-except">排除uid</label>
+            </div>
+            <div class="nc-form-tip">
+                <p>生效uid 对应 --uid，留空表示所有 UID。</p>
+                <p>排除uid 对应 --uid-except，必须位于生效 UID 范围内。</p>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="snackbar nc-toast" id="toast" role="status" aria-live="polite">
+        <span id="toast-text"></span>
+    </div>
+
+    <dialog class="nc-confirm" id="confirm-dialog">
+        <h5 id="confirm-title">确认</h5>
+        <p id="confirm-message"></p>
+        <nav class="nc-confirm-actions">
+            <button class="transparent" id="confirm-cancel" type="button">取消</button>
+            <button id="confirm-ok" type="button">确定</button>
+        </nav>
+    </dialog>
+
+    <script src="./app.js?v=20261301"></script>
+</body>
+</html>
